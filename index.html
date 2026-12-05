@@ -307,8 +307,10 @@ var options = {
       const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
       const pct = maxScroll > 0 ? Math.min(Math.max(scrollTop / maxScroll, 0), 1) : 0;
 
-      const totalLength = racePath.getTotalLength();
-      const currentDist = pct * totalLength;
+    const totalLength = racePath.getTotalLength();
+      const edgeBuffer = 35;
+      const usableLength = Math.max(totalLength - edgeBuffer * 2, 0);
+      const currentDist = edgeBuffer + pct * usableLength;
       const point = racePath.getPointAtLength(currentDist);
 
       // Look slightly ahead along the curve to calculate steering angle
