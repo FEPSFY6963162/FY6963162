@@ -96,9 +96,73 @@
     table.data-table tr:nth-child(even) {
       background-color: #f9fafb;
     }
+    /* Hide default browser scrollbar */
+    html {
+      scrollbar-width: none; /* Firefox */
+    }
+    html::-webkit-scrollbar {
+      display: none; /* Chrome, Edge, Safari */
+    }
+
+    /* Fixed Race Track on the Right Edge */
+    .f1-track {
+      position: fixed;
+      top: 20px;
+      right: 16px;
+      width: 24px;
+      height: calc(100vh - 40px);
+      background: #2b2b36; /* Asphalt color */
+      border-left: 3px dashed #e10600; /* Red/white racing kerb effect */
+      border-right: 3px dashed #ffffff;
+      border-radius: 12px;
+      z-index: 9999;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+    }
+
+    /* Red progress trail behind the car */
+    .f1-progress {
+      width: 100%;
+      height: 0%;
+      background: linear-gradient(to bottom, rgba(225, 6, 0, 0.25), rgba(225, 6, 0, 0.6));
+      border-radius: 10px 10px 0 0;
+    }
+
+    /* Top-down F1 Car Marker */
+    .f1-car {
+      position: absolute;
+      top: 0%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 22px;
+      height: 44px;
+      pointer-events: none;
+      filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.6));
+    }
   </style>
 </head>
 <body>
+  <!-- Custom F1 Track Scrollbar -->
+  <div class="f1-track" id="f1Track">
+    <div class="f1-progress" id="f1Progress"></div>
+    <!-- Top-down F1 Car SVG pointing downward -->
+    <svg class="f1-car" id="f1Car" viewBox="0 0 60 120" xmlns="http://www.w3.org/2000/svg">
+      <!-- Rear Wing -->
+      <rect x="12" y="4" width="36" height="10" rx="2" fill="#15151e" stroke="#e10600" stroke-width="1.5"/>
+      <!-- Rear Tires -->
+      <rect x="4" y="18" width="10" height="22" rx="3" fill="#111111"/>
+      <rect x="46" y="18" width="10" height="22" rx="3" fill="#111111"/>
+      <!-- Main Chassis / Engine Cover -->
+      <path d="M22 14 L38 14 L42 55 L35 102 L25 102 L18 55 Z" fill="#ff8000"/>
+      <!-- Cockpit & Halo -->
+      <ellipse cx="30" cy="52" rx="6" ry="12" fill="#15151e"/>
+      <circle cx="30" cy="54" r="4" fill="#ffffff"/>
+      <!-- Front Tires -->
+      <rect x="5" y="74" width="9" height="20" rx="3" fill="#111111"/>
+      <rect x="46" y="74" width="9" height="20" rx="3" fill="#111111"/>
+      <!-- Front Wing -->
+      <path d="M8 104 L52 104 L48 114 L12 114 Z" fill="#15151e" stroke="#ff8000" stroke-width="1.5"/>
+    </svg>
+  </div>
 
   <div class="container">
     <img src="download.png" alt="Banner" class="banner">
@@ -236,6 +300,41 @@ var options = {
 
   // Initial load to display the time on page load
   window.onload = getLastUpdatedTime;
+  <script>
+    const track = document.getElementById('f1Track');
+    const car = document.getElementById('f1Car');
+    const progress = document.getElementById('f1Progress');
+
+    function updateF1Scroll() {
+      const scrollTop = window.scrollY || document.documentElement.scrollTop;
+      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = maxScroll > 0 ? Math.min(Math.max(scrollTop / maxScroll, 0), 1) : 0;
+
+      // Keep car inside track bounds (22px padding top/bottom)
+      const trackHeight = track.clientHeight;
+      const travel = trackHeight - 44;
+      car.style.top = (22 + pct * travel) + 'px';
+      progress.style.height = (pct * 100) + '%';
+    }
+
+    // Allow clicking or dragging along the track to scroll
+    let isDragging = false;
+    function scrubTrack(e) {
+      const rect = track.getBoundingClientRect();
+      const clickY = e.clientY - rect.top;
+      const pct = Math.min(Math.max(clickY / rect.height, 0), 1);
+      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      window.scrollTo({ top: pct * maxScroll });
+    }
+
+    track.addEventListener('mousedown', (e) => { isDragging = true; scrubTrack(e); });
+    window.addEventListener('mousemove', (e) => { if (isDragging) scrubTrack(e); });
+    window.addEventListener('mouseup', () => { isDragging = false; });
+
+    window.addEventListener('scroll', updateF1Scroll);
+    window.addEventListener('resize', updateF1Scroll);
+    updateF1Scroll();
+  </script>
 </script>
 
 </div>
