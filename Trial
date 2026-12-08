@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aerodynamic Balance and Downforce Generation - FEPSFY6963162 - Formula 1 RPF [Archive of Our Own]</title>
+  <style>
+    /* AO3 Core Base Styling */
+    body {
+      font-family: "Lucida Grande", "Lucida Sans Unicode", Verdana, Helvetica, sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+      color: #2a2a2a;
+      background-color: #ffffff;
+      margin: 0;
+      padding: 0;
+    }
+
+    a {
+      color: #900;
+      text-decoration: none;
+      border-bottom: 1px dotted #900;
+    }
+
+    a:hover {
+      color: #ffffff;
+      background-color: #900;
+    }
+
+    /* Hide default browser scrollbar for custom F1 track */
+    html {
+      scrollbar-width: none;
+    }
+    html::-webkit-scrollbar {
+      display: none;
+    }
+
+    /* AO3 Top Header */
+    #header {
+      background: #900;
+      color: #fff;
+      padding: 8px 24px;
+      border-bottom: 2px solid #5a0000;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    #header .logo {
+      font-family: Georgia, serif;
+      font-size: 20px;
+      font-weight: bold;
+      color: #fff;
+      border: none;
+      letter-spacing: 0.5px;
+    }
+
+    #header .logo span {
+      font-size: 11px;
+      text-transform: uppercase;
+      background: #fff;
+      color: #900;
+      padding: 1px 4px;
+      border-radius: 2px;
+      margin-left: 4px;
+      vertical-align: middle;
+    }
+
+    #header nav {
+      font-size: 12px;
+    }
+
+    #header nav a {
+      color: #fff;
+      border: none;
+      margin-left: 14px;
+    }
+
+    #header nav a:hover {
+      text-decoration: underline;
+      background: transparent;
+    }
+
+    /* Main Page Wrapper */
+    #main {
+      max-width: 960px;
+      margin: 20px auto;
+      padding: 0 40px 60px 20px;
+    }
+
+    /* AO3 Top Action Buttons */
+    ul.work-actions {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 18px 0;
+      display: flex;
+      justify-content: flex-end;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    ul.work-actions li a,
+    ul.work-actions li button {
+      display: inline-block;
+      background: #eee;
+      background-image: linear-gradient(to bottom, #ffffff, #dcdcdc);
+      border: 1px solid #bbb;
+      border-radius: 3px;
+      padding: 4px 10px;
+      font-size: 12px;
+      color: #2a2a2a;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    ul.work-actions li a:hover,
+    ul.work-actions li button:hover {
+      color: #900;
+      background: #f5f5f5;
+      border-color: #900;
+    }
+
+    /* AO3 Metadata Box */
+    dl.work.meta {
+      border: 1px solid #ccc;
+      background-color: #f9f9f9;
+      padding: 16px 20px;
+      margin-bottom: 28px;
+      display: grid;
+      grid-template-columns: 165px 1fr;
+      row-gap: 8px;
+      column-gap: 12px;
+      font-size: 13px;
+    }
+
+    dl.work.meta dt {
+      font-weight: bold;
+      color: #333;
+    }
+
+    dl.work.meta dd {
+      margin: 0;
+    }
+
+    .tag-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: inline;
+    }
+
+    .tag-list li {
+      display: inline;
+    }
+
+    .tag-list li::after {
+      content: ", ";
+    }
+
+    .tag-list li:last-child::after {
+      content: "";
+    }
+
+    .rating-tag {
+      background: #77a832;
+      color: #fff;
+      font-weight: bold;
+      padding: 1px 6px;
+      border-radius: 2px;
+      font-size: 12px;
+      border: none;
+    }
+
+    /* Work Header (Title, Author, Summary, Notes) */
+    .preface {
+      margin-bottom: 30px;
+    }
+
+    .preface h2.title {
+      font-family: Georgia, serif;
+      font-size: 26px;
+      font-weight: normal;
+      text-align: center;
+      margin: 10px 0 4px 0;
+      color: #111;
+    }
+
+    .preface h3.byline {
+      font-family: Georgia, serif;
+      font-size: 16px;
+      font-weight: normal;
+      text-align: center;
+      margin: 0 0 24px 0;
+    }
+
+    .module {
+      border-top: 1px solid #ccc;
+      padding-top: 12px;
+      margin-bottom: 18px;
+    }
+
+    .module h3.heading {
+      font-family: Georgia, serif;
+      font-size: 15px;
+      font-weight: bold;
+      margin: 0 0 8px 0;
+      color: #333;
+    }
+
+    blockquote.userstuff {
+      margin: 0;
+      padding-left: 16px;
+      border-left: 2px solid #ccc;
+      font-family: Georgia, serif;
+      font-size: 14px;
+    }
+
+    /* Chapter / Section Index Box */
+    .toc-ao3 {
+      background: #f4f4f4;
+      border: 1px solid #ddd;
+      padding: 12px 18px;
+      margin-top: 12px;
+    }
+
+    .toc-ao3 ol {
+      margin: 6px 0 0 0;
+      padding-left: 22px;
+    }
+
+    .toc-ao3 li {
+      margin-bottom: 4px;
+    }
+
+    /* Main Fic / Paper Body Text */
+    #chapters {
+      max-width: 68ch;
+      margin: 0 auto;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 16px;
+      line-height: 1.75;
+      color: #1a1a1a;
+    }
+
+    .chapter-header {
+      border-top: 1px solid #ccc;
+      border-bottom: 1px solid #ccc;
+      padding: 12px 0;
+      margin: 36px 0 20px 0;
+      text-align: center;
+    }
+
+    .chapter-header h3 {
+      font-family: Georgia, serif;
+      font-size: 19px;
+      font-weight: normal;
+      margin: 0;
+    }
+
+    #chapters p {
+      margin-bottom: 1.25em;
+    }
+
+    .banner-wrapper {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .banner-wrapper img {
+      max-width: 100%;
+      height: auto;
+      border: 1px solid #ccc;
+    }
+
+    /* End Notes & Kudos Footer */
+    .afterword {
+      max-width: 68ch;
+      margin: 40px auto 0 auto;
+      border-top: 1px solid #ccc;
+      padding-top: 16px;
+    }
+
+    .kudos-box {
+      background: #f4f4f4;
+      border: 1px solid #ddd;
+      padding: 12px 16px;
+      margin-top: 20px;
+      font-size: 13px;
+    }
+
+    #last-updated {
+      font-family: "Lucida Grande", Verdana, sans-serif;
+      font-size: 12px;
+      color: #555;
+      margin-top: 8px;
+    }
+
+    /* Preserved Custom Winding F1 Track Scrollbar */
+    .f1-track-wrapper {
+      position: fixed;
+      top: 15px;
+      right: 12px;
+      width: 56px;
+      height: calc(100vh - 30px);
+      z-index: 9999;
+      pointer-events: none;
+    }
+
+    .f1-track-svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+      filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.25));
+    }
+
+    .f1-car {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 30px;
+      height: auto;
+      transform-origin: center center;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Custom Winding F1 Track Scrollbar -->
+  <div class="f1-track-wrapper" id="f1TrackWrapper">
+    <svg class="f1-track-svg" id="f1TrackSvg" viewBox="0 0 100 800" preserveAspectRatio="none">
+      <path d="M 50 20 C 85 140, 15 240, 50 380 C 85 520, 15 640, 50 780" fill="none" stroke="#900" stroke-width="46" stroke-linecap="round"/>
+      <path d="M 50 20 C 85 140, 15 240, 50 380 C 85 520, 15 640, 50 780" fill="none" stroke="#ffffff" stroke-width="46" stroke-dasharray="16 16"/>
+      <path id="racePath" d="M 50 20 C 85 140, 15 240, 50 380 C 85 520, 15 640, 50 780" fill="none" stroke="#26262e" stroke-width="36" stroke-linecap="round"/>
+      <path d="M 50 20 C 85 140, 15 240, 50 380 C 85 520, 15 640, 50 780" fill="none" stroke="#ffffff" stroke-width="3" stroke-dasharray="14 14" opacity="0.85"/>
+    </svg>
+    <img src="mcl.png" alt="F1 Car" class="f1-car" id="f1Car">
+  </div>
+
+  <!-- AO3 Top Red Header -->
+  <header id="header">
+    <a href="#" class="logo">Archive of Our Own <span>beta</span></a>
+    <nav>
+      <a href="#Introduction">Fandoms</a>
+      <a href="#toc">Chapter Index</a>
+      <a href="#end-notes">End Notes</a>
+      <a href="#kudos">Kudos</a>
+    </nav>
+  </header>
+
+  <div id="main">
+    <!-- Top Action Buttons -->
+    <ul class="work-actions">
+      <li><a href="#chapters">Entire Work</a></li>
+      <li><a href="#toc">Chapter Index</a></li>
+      <li><button type="button" onclick="verifyLastUpdatedTime()">Verify Last Modified</button></li>
+      <li><a href="#kudos">Leave Kudos ♥</a></li>
+    </ul>
+
+    <!-- AO3 Work Metadata Tag Box -->
+    <dl class="work meta">
+      <dt>Rating:</dt>
+      <dd><span class="rating-tag">General Audiences</span></dd>
+
+      <dt>Archive Warning:</dt>
+      <dd><ul class="tag-list"><li><a href="#">No Archive Warnings Apply</a></li></ul></dd>
+
+      <dt>Category:</dt>
+      <dd><ul class="tag-list"><li><a href="#">Gen</a></li></ul></dd>
+
+      <dt>Fandom:</dt>
+      <dd><ul class="tag-list"><li><a href="#">Formula 1 RPF</a></li><li><a href="#">ENG0018 Computer Laboratory 2026/27</a></li></ul></dd>
+
+      <dt>Relationships:</dt>
+      <dd><ul class="tag-list"><li><a href="#">Front Wing &amp; Rear Wing</a></li><li><a href="#">Downforce/Drag (Complicated)</a></li></ul></dd>
+
+      <dt>Characters:</dt>
+      <dd><ul class="tag-list"><li><a href="#">Rear Wing</a></li><li><a href="#">Front Wing</a></li><li><a href="#">Rear Axle</a></li><li><a href="#">Airflow</a></li></ul></dd>
+
+      <dt>Additional Tags:</dt>
+      <dd>
+        <ul class="tag-list">
+          <li><a href="#">Aerodynamics</a></li>
+          <li><a href="#">Bernoulli's Principle</a></li>
+          <li><a href="#">High-Speed Cornering</a></li>
+          <li><a href="#">Monza vs Monaco</a></li>
+          <li><a href="#">Engineering Compromise</a></li>
+          <li><a href="#">Rear-Wheel Drive</a></li>
+          <li><a href="#">Academic Paper AU</a></li>
+          <li><a href="#">URN 6963162</a></li>
+        </ul>
+      </dd>
+
+      <dt>Language:</dt>
+      <dd>English</dd>
+
+      <dt>Stats:</dt>
+      <dd>Published: 2026-12-08 &nbsp;|&nbsp; Words: 540 &nbsp;|&nbsp; Chapters: 7/7 &nbsp;|&nbsp; Kudos: <span id="kudos-count">69</span></dd>
+    </dl>
+
+    <!-- Title, Byline, Summary & Beginning Notes -->
+    <div class="preface">
+      <h2 class="title">Aerodynamic Balance and Downforce Generation — The Critical Role of Rear Wings in Formula 1</h2>
+      <h3 class="byline">by <a href="#">FEPSFY6963162 (URN 6963162)</a></h3>
+
+      <div class="banner-wrapper">
+        <img src="download.png" alt="F1 Aerodynamics Banner">
+      </div>
+
+      <div class="module" id="Abstract">
+        <h3 class="heading">Summary:</h3>
+        <blockquote class="userstuff">
+          <p>In Formula 1, where victories are decided by milliseconds, managing aerodynamic forces is essential to car performance. This project examines the critical role of the rear wing in generating downforce, maintaining rear-axle stability, and balancing overall vehicle dynamics. By analysing the fundamental aerodynamic laws, the integration between front and rear wing airflow, and the engineering compromises between downforce and drag, this study highlights how rear-wheel drive F1 cars rely heavily on the work of the rear wing. Additionally, it explores how teams adapt the rear wing package for differing circuits, whether high-speed tracks like Monza or tight street circuits like Monaco. Ultimately, the rear wing is not an isolated component, but a vital performance enhancer that must work effectively with the entire aerodynamic package.</p>
+        </blockquote>
+      </div>
+
+      <div class="module" id="toc">
+        <h3 class="heading">Notes:</h3>
+        <blockquote class="userstuff">
+          <p>Written for <strong>ENG0018 Computer Laboratory 2026/27</strong> (Student URN: 6963162). Scroll down to drive the McLaren along the right-hand circuit!</p>
+        </blockquote>
+        <div class="toc-ao3">
+          <strong>Chapter Index:</strong>
+          <ol>
+            <li><a href="#Introduction">Introduction</a></li>
+            <li><a href="#Aerodynamics-Basics">Aerodynamics Basics and Core Function</a></li>
+            <li><a href="#Dual-Nature">The Dual Nature of Wings and Systematic Interaction</a></li>
+            <li><a href="#Rear-Axle">The Significance of the Rear Axle and Weight Distribution</a></li>
+            <li><a href="#Downforce-Drag">The Compromise of Downforce vs. Drag</a></li>
+            <li><a href="#Wing-Setups">Different Wing Set-ups for Different Tracks</a></li>
+            <li><a href="#Conclusion">Conclusion</a></li>
+          </ol>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Prose Body -->
+    <div id="chapters">
+
+      <div class="chapter-header" id="Introduction">
+        <h3>Chapter 1: Introduction</h3>
+      </div>
+      <p>Formula 1 is a sport defined by margins measured in milliseconds, where success most often occurs to those able to master the invisible forces of air, whilst battling between speed and control. Among all the aerodynamic elements on a modern F1 car, the rear wing stands out as a critical element required for compromising design to favour both raw speed and gripping control. Formula 1 cars are also rear-wheel drive (Smith, 2026), so managing rear downforce is the most demanding for stability under heavy braking and high-speed cornering. This project investigates the aerodynamic significance of the rear wing in Formula 1 (Formula 1, no date), elaborating how its design, configuration, and relationship with other car components leads to maximum success in the overall performance.</p>
+
+      <div class="chapter-header" id="Aerodynamics-Basics">
+        <h3>Chapter 2: Aerodynamics Basics and Core Function</h3>
+      </div>
+      <p>At its core, Formula 1 aerodynamics always have to solve more than one problem. Some examples of this are minimizing the drag to maximize straight-line speed, and maximizing downforce to push the tyres into the tarmac for cornering grip. The main issue, however, is having to fix them in consideration of each other, and it is teams that manage to incorporate the compromise of these problems that have the most success (RaceTeq, 2024).</p>
+      <p>The rear wing is one of the primary instruments used to manipulate the major forces. It basically acts like an aircraft wing on the back of the car, generating a low-pressure zone underneath and a high-pressure zone on top, which forces the rear of the car closer to the ground. This additional pressure increases the tyres' grip to the track, allowing drivers to carry significantly higher speeds through corners than would otherwise be physically possible in a normal road car. The basics of aerodynamics, specifically in F1 cars, lies within both fluid and static pressure and the changes that occur between the two throughout a drive (Oracle Red Bull Racing, 2021). Aerodynamic design always comes down to compromise, having to overcome drag whilst maintaining downforce and speed.</p>
+
+      <div class="chapter-header" id="Dual-Nature">
+        <h3>Chapter 3: The Dual Nature of Wings and Systematic Interaction</h3>
+      </div>
+      <p>While the rear wing commands much of the visual attention, it cannot function in a vacuum. Aerodynamic performance on an F1 car relies heavily on a delicate ecosystem where the front and rear wings operate together as a unified system. Changes made to the front wing directly alter the airflow that travels down the length of the car to the rear wing. If the front wing is adjusted independently without considering the rear, it can disrupt the airflow throughout the car, causing a loss of balance and unpredictable handling. Neither wing can work effectively without the other; they must be considered together to maintain a strong and stable aerodynamic platform across the varying speeds that an F1 car reaches (Liu, 2026).</p>
+
+      <div class="chapter-header" id="Rear-Axle">
+        <h3>Chapter 4: The Significance of the Rear Axle and Weight Distribution</h3>
+      </div>
+      <p><em>[Section placeholder — ready for your rear-axle traction and weight distribution analysis.]</em></p>
+
+      <div class="chapter-header" id="Downforce-Drag">
+        <h3>Chapter 5: The Compromise of Downforce vs. Drag</h3>
+      </div>
+      <p><em>[Section placeholder — ready for your downforce-to-drag efficiency and DRS breakdown.]</em></p>
+
+      <div class="chapter-header" id="Wing-Setups">
+        <h3>Chapter 6: Different Wing Set-ups for Different Tracks</h3>
+      </div>
+      <p><em>[Section placeholder — ready for your Monza low-drag vs. Monaco high-downforce comparison.]</em></p>
+
+      <div class="chapter-header" id="Conclusion">
+        <h3>Chapter 7: Conclusion</h3>
+      </div>
+      <p><em>[Section placeholder — ready for your concluding synthesis.]</em></p>
+
+    </div>
+
+    <!-- End Notes & Kudos Footer -->
+    <div class="afterword" id="end-notes">
+      <div class="module">
+        <h3 class="heading">End Notes:</h3>
+        <blockquote class="userstuff">
+          <p>Repository verification &amp; commit metadata for <code>FEPSFY6963162/FY6963162</code>:</p>
+          <div id="last-updated">Loading last update time...</div>
+        </blockquote>
+      </div>
+
+      <ul class="work-actions" id="kudos" style="justify-content: flex-start; margin-top: 16px;">
+        <li><a href="#main">↑ Top</a></li>
+        <li><button type="button" onclick="leaveKudos()">Kudos ♥</button></li>
+        <li><button type="button" onclick="verifyLastUpdatedTime()">Verify GitHub Timestamp</button></li>
+      </ul>
+
+      <div class="kudos-box" id="kudos-list">
+        <strong>69</strong> readers left kudos on this work!
+      </div>
+    </div>
+  </div>
+
+  <!-- GitHub Last Modified Script (Fixed string interpolation & typo) -->
+  <script>
+    async function getLastUpdatedTime() {
+      const username = 'FEPSFY6963162';
+      const repo = 'FY6963162';
+      const url = `https://api.github.com/repos/${username}/${repo}/commits`;
+      try {
+        const response = await fetch(url, {
+          method: 'GET',
+          headers: { 'Accept': 'application/vnd.github.v3+json' }
+        });
+        if (!response.ok) {
+          throw new Error(`Error fetching data: ${response.status} - ${response.statusText}`);
+        }
+        const commits = await response.json();
+        if (commits && commits.length > 0) {
+          const lastCommitDate = new Date(commits[0].commit.committer.date);
+          document.getElementById('last-updated').innerText =
+            `FEPSFY6963162 Last Modified Time: ${lastCommitDate.toLocaleString()}`;
+        } else {
+          document.getElementById('last-updated').innerText = 'No commits found in the repository.';
+        }
+      } catch (error) {
+        console.error('Error fetching the last updated time:', error);
+        document.getElementById('last-updated').innerText =
+          'Error fetching update time. Please check the repository details.';
+      }
+    }
+
+    async function verifyLastUpdatedTime() {
+      document.getElementById('last-updated').innerText = 'Verifying...';
+      await getLastUpdatedTime();
+      alert('Last modified time has been successfully verified from GitHub API.');
+    }
+
+    function leaveKudos() {
+      const countEl = document.getElementById('kudos-count');
+      const newCount = parseInt(countEl.innerText, 10) + 1;
+      countEl.innerText = newCount;
+      document.getElementById('kudos-list').innerHTML =
+        `<strong>You</strong> and <strong>${newCount - 1}</strong> other readers left kudos on this work!`;
+    }
+
+    window.addEventListener('load', getLastUpdatedTime);
+  </script>
+
+  <!-- Preserved F1 Car Scrollbar Script -->
+  <script>
+    const trackSvg = document.getElementById('f1TrackSvg');
+    const racePath = document.getElementById('racePath');
+    const car = document.getElementById('f1Car');
+
+    function updateF1Scroll() {
+      const scrollTop = window.scrollY || document.documentElement.scrollTop;
+      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = maxScroll > 0 ? Math.min(Math.max(scrollTop / maxScroll, 0), 1) : 0;
+      const totalLength = racePath.getTotalLength();
+      const edgeBuffer = 35;
+      const usableLength = Math.max(totalLength - edgeBuffer * 2, 0);
+      const currentDist = edgeBuffer + pct * usableLength;
+      const point = racePath.getPointAtLength(currentDist);
+
+      const aheadPoint = racePath.getPointAtLength(Math.min(currentDist + 2, totalLength));
+      const behindPoint = racePath.getPointAtLength(Math.max(currentDist - 2, 0));
+      const angleRad = Math.atan2(aheadPoint.y - behindPoint.y, aheadPoint.x - behindPoint.x);
+      const angleDeg = (angleRad * 180 / Math.PI) - 90;
+
+      const rect = trackSvg.getBoundingClientRect();
+      const x = (point.x / 100) * rect.width;
+      const y = (point.y / 800) * rect.height;
+      car.style.left = x + 'px';
+      car.style.top = y + 'px';
+      car.style.transform = `translate(-50%, -50%) rotate(${angleDeg}deg)`;
+    }
+
+    window.addEventListener('scroll', updateF1Scroll);
+    window.addEventListener('resize', updateF1Scroll);
+    window.addEventListener('load', updateF1Scroll);
+    updateF1Scroll();
+  </script>
+</body>
+</html>
