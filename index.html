@@ -372,7 +372,7 @@ var options = {
    <script>
     function updateWordCount() {
       // Counts all main paragraphs (<p class="ex1">) EXCEPT the Abstract
-      const paragraphs = document.querySelectorAll('.container p.ex1:not(#abstract-text)');
+      const paragraphs = document.querySelectorAll('.container h3:not(#Abstract), .container p.ex1:not(#abstract-text)');
       let totalWords = 0;
 
       paragraphs.forEach(p => {
