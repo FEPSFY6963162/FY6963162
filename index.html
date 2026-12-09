@@ -161,7 +161,7 @@
   <div class="container">
     <img src="download.png" alt="Banner" class="banner">
 
-    <div class="course-meta">ENG0018 Computer Laboratory 2026/27 &bull; Student URN: 6963162</div>
+    <div class="course-meta">ENG0018 Computer Laboratory 2026/27 &bull; Student URN: 6963162 &bull; <span id="word-count">Calculating word count...</span></div>
     <h1 class="paper-title">Aerodynamic Balance and Downforce Generation — The Critical Role of Rear Wings in Formula 1</h1>
 
     <div class="toc-box">
@@ -354,7 +354,28 @@ var options = {
     window.addEventListener('load', updateF1Scroll);
     updateF1Scroll();
   </script>
+   <script>
+    function updateWordCount() {
+      // Counts all words inside your paper's main paragraphs (<p class="ex1">)
+      const paragraphs = document.querySelectorAll('.container p.ex1');
+      let totalWords = 0;
+
+      paragraphs.forEach(p => {
+        const text = p.innerText.trim();
+        if (text.length > 0) {
+          totalWords += text.split(/\s+/).length;
+        }
+      });
+
+      const readMinutes = Math.max(1, Math.round(totalWords / 200));
+      document.getElementById('word-count').innerText = `Word Count: ${totalWords} words (~${readMinutes} min read)`;
+    }
+
+    window.addEventListener('DOMContentLoaded', updateWordCount);
+    updateWordCount();
+  </script>
 
   </div>
 </body>
 </html>
+
