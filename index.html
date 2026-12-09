@@ -185,7 +185,7 @@
 
     
     <h3 id="Abstract">Abstract</h3> 
-  <p class="ex1">
+  <p class="ex1" id="abstract-text">
     In Formula 1, where victories are decided by milliseconds, managing aerodynamic forces is essential to car performance. This project examines the critical role of the rear wing in generating downforce, maintaining rear-axle stability, and balancing overall vehicle dynamics. By analysing the fundamental aerodynamic laws, the integration between front and rear wing airflow, and the engineering compromises between downforce and drag, this study highlights how the rear-wheel drive F1 cars rely heavily on the work of the rear wing. Additionally, it explores how teams are able to adapt the rear wing package for differing circuits, whether that's the high-speed tracks like Monza or tight street circuits like Monaco, a new wing package could change a driver’s race entirely. Ultimately, this work demonstrates how the rear wing is not an isolated component, but a vital performance enhancer that must work effectively with the entire aerodynamic package to achieve competitive success.  </pre>
         </p>
 
@@ -356,8 +356,8 @@ var options = {
   </script>
    <script>
     function updateWordCount() {
-      // Counts all words inside your paper's main paragraphs (<p class="ex1">)
-      const paragraphs = document.querySelectorAll('.container p.ex1');
+      // Counts all main paragraphs (<p class="ex1">) EXCEPT the Abstract
+      const paragraphs = document.querySelectorAll('.container p.ex1:not(#abstract-text)');
       let totalWords = 0;
 
       paragraphs.forEach(p => {
@@ -367,8 +367,13 @@ var options = {
         }
       });
 
-      const readMinutes = Math.max(1, Math.round(totalWords / 200));
-      document.getElementById('word-count').innerText = `Word Count: ${totalWords} words (~${readMinutes} min read)`;
+      const inRange = totalWords >= 800 && totalWords <= 1000;
+      const statusBadge = inRange
+        ? `<span style="color: #16a34a; font-weight: 700;">&#10003; Within 800–1000 word limit</span>`
+        : `<span style="color: #e10600; font-weight: 700;">(Target: 800–1000 words)</span>`;
+
+      document.getElementById('word-count').innerHTML =
+        `Body Word Count (excl. Abstract): <strong>${totalWords}</strong> words ${statusBadge}`;
     }
 
     window.addEventListener('DOMContentLoaded', updateWordCount);
