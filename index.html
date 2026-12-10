@@ -108,6 +108,34 @@
       color: #4b5563;
       line-height: 1.5;
     }
+    .last-updated-box {
+      background-color: #f3f4f6;
+      border-left: 4px solid #e10600;
+      border-radius: 8px;
+      padding: 16px 24px;
+      margin-top: 32px;
+      text-align: center;
+      font-size: 0.9rem;
+      color: #374151;
+    }
+
+    .last-updated-box button {
+      margin-top: 10px;
+      padding: 8px 18px;
+      background-color: #15151e;
+      color: #ffffff;
+      border: none;
+      border-radius: 6px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+    }
+
+    .last-updated-box button:hover {
+      background-color: #e10600;
+    }
     .toc-box {
       background-color: #f3f4f6;
       padding: 16px 24px;
@@ -295,41 +323,16 @@ While the rear wing commands much of the visual attention, it cannot function in
     </ul>
   
 
-<script type="text/javascript">
-  function drawChart() {
-    var data = new google.visualization.DataTable();
-    data.addColumn('number','Age');
-    data.addColumn('number','Salary');
-
-data.addRows([
-  [25,40000],
-  [30,50000],
-  [35,60000],
-  [40,75000],
-  [45,80000],
-  [50,90000],
-]);
-var options = {
-  title:'Age vs. Salary',
-  hAxis:{title:'Age'},
-  vAxis:{title:'Salary'}
-};
-  var chart = new google.visulization.ScatterChart(document.getElementById('chart_div'));
-  chart.draw(data,options);
-}
-</script>
-
-
 <!-- //////////////////////////////////////////////////////////////////////////// -->
 <!-- //////////////////////////Adding last update//////////////////////////////////-->
 <!-- /////////////////////////////////////////////////////////////////////////////-->
 
-<div id="last-updated">Loading last update time...</div>
+<div class="last-updated-box">
+      <div id="last-updated">Loading last update time...</div>
+      <button onclick="verifyLastUpdatedTime()">Verify Last Modified Time</button>
+    </div>
 
-<!-- Verify Button -->
-<button onclick="verifyLastUpdatedTime()" style="display: block; margin: 10px auto; padding: 8px 16px;">
-  Verify Last Modified Time
-</button>
+
 
 <script>
   async function getLastUpdatedTime() {
