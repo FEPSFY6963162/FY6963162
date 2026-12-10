@@ -455,31 +455,24 @@ While the rear wing commands much of the visual attention, it cannot function in
     window.addEventListener('load', updateF1Scroll);
     updateF1Scroll();
   </script>
-   <script>
-    function updateWordCount() {
-      // Counts all main paragraphs (<p class="ex1">) EXCEPT the Abstract
-      const paragraphs = document.querySelectorAll('.container h3:not(#Abstract), .container p.ex1:not(#abstract-text)');
-      let totalWords = 0;
+  <script>
+      function updateWordCount() {
+        // Counts all main paragraphs (<p class="ex1">) EXCEPT the Abstract
+        const paragraphs = document.querySelectorAll('.container h3:not(#Abstract), .container p.ex1:not(#abstract-text)');
+        let totalWords = 0;
+        paragraphs.forEach(p => {
+          const text = p.innerText.trim();
+          if (text.length > 0) {
+            totalWords += text.split(/\s+/).length;
+          }
+        });
 
-      paragraphs.forEach(p => {
-        const text = p.innerText.trim();
-        if (text.length > 0) {
-          totalWords += text.split(/\s+/).length;
-        }
-      });
+        document.getElementById('word-count').innerHTML = `Body Word Count (excl. Abstract): <strong>${totalWords}</strong> words`;
+      }
+      window.addEventListener('DOMContentLoaded', updateWordCount);
+      updateWordCount();
+    </script>
 
-      const inRange = totalWords >= 800 && totalWords <= 1000;
-      const statusBadge = inRange
-        ? `<span style="color: #16a34a; font-weight: 700;">&#10003; Within 800–1000 word limit</span>`
-        : `<span style="color: #e10600; font-weight: 700;">(Target: 800–1000 words)</span>`;
-
-      document.getElementById('word-count').innerHTML =
-        `Body Word Count (excl. Abstract): <strong>${totalWords}</strong> words ${statusBadge}`;
-    }
-
-    window.addEventListener('DOMContentLoaded', updateWordCount);
-    updateWordCount();
-  </script>
     <button class="back-to-top" id="backToTopBtn" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })">&#8593; Back to Top</button>
 
     <script>
