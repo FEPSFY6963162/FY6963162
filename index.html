@@ -285,6 +285,7 @@
         <li><a href="#Different Wing Set-ups for Different Tracks">Different Wing Set-ups for Different Tracks</a></li>
         <li><a href="#Conclusion">Conclusion</a></li>
         <li><a href="#References">References</a></li>
+        <li><a href="#Presentation">Presentation</a></li>
       </ul>
     </div>
 
@@ -356,6 +357,17 @@ In conclusion, the rear wing is proven to be one of the most important parts of 
       <li>RaceTeq (2024) <em>Motorsport aerodynamics explained: the role of wings, stalling and ground effect</em>. Available at: <a href="https://www.raceteq.com/articles/2024/10/motorsport-aero-explained" target="_blank" rel="noopener noreferrer">https://www.raceteq.com/articles/2024/10/motorsport-aero-explained</a> (Accessed: 7 December 2026).</li>
       <li>Rendle, S. (2024) <em>Formula 1: What is the Drag Reduction System and how does DRS work?</em> Available at: <a href="https://www.raceteq.com/articles/2024/09/how-does-drs-work" target="_blank" rel="noopener noreferrer">https://www.raceteq.com/articles/2024/09/how-does-drs-work</a> (Accessed: 11 December 2026).</li>
     </ul>
+
+    <h3 id="Presentation" class="no-count">Presentation</h3>
+    <div style="margin: 20px 0;">
+      <iframe
+        src="presentation.pdf"
+        style="width: 100%; height: 550px; border: none; border-radius: 8px; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);">
+      </iframe>
+      <p style="margin-top: 8px; font-size: 0.9rem; text-align: center;">
+        <a href="presentation.pdf" target="_blank" style="color: #e10600; font-weight: 600;">Open / Download Presentation (PDF)</a>
+      </p>
+    </div>
   
 
 <!-- //////////////////////////////////////////////////////////////////////////// -->
@@ -453,8 +465,7 @@ In conclusion, the rear wing is proven to be one of the most important parts of 
   <script>
       function updateWordCount() {
         // Counts all main paragraphs (<p class="ex1">) EXCEPT the Abstract
-        const paragraphs = document.querySelectorAll('.container h3:not(#Abstract), .container p.ex1:not(#abstract-text)');
-        let totalWords = 0;
+const paragraphs = document.querySelectorAll('.container h3:not(#Abstract):not(.no-count), .container p.ex1:not(#abstract-text)');        let totalWords = 0;
         paragraphs.forEach(p => {
           const text = p.innerText.trim();
           if (text.length > 0) {
